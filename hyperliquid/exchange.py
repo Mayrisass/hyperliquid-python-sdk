@@ -160,6 +160,35 @@ class Exchange(API):
             order["cloid"] = cloid
         return self.bulk_orders([order], builder)
 
+    def hyperp_order(
+        self,
+        name: str,
+        is_buy: bool,
+        sz: float,
+        limit_px: float,
+        order_type: OrderType,
+        reduce_only: bool = False,
+        cloid: Optional[Cloid] = None,
+        builder: Optional[BuilderInfo] = None,
+    ) -> Any:
+        """Submit a perp order using the Hyperp-oriented API name.
+
+        Hyperps use the ordinary perp order wire format. This method is a convenience
+        alias for :meth:`order`; it does not determine whether ``name`` is a Hyperp
+        or apply Hyperp-specific pricing or risk logic. Any supported perp market may
+        be passed, and contract terms should be checked before trading.
+        """
+        return self.order(
+            name=name,
+            is_buy=is_buy,
+            sz=sz,
+            limit_px=limit_px,
+            order_type=order_type,
+            reduce_only=reduce_only,
+            cloid=cloid,
+            builder=builder,
+        )
+
     def bulk_orders(
         self, order_requests: List[OrderRequest], builder: Optional[BuilderInfo] = None, grouping: Grouping = "na"
     ) -> Any:

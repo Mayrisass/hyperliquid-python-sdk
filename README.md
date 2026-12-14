@@ -43,6 +43,22 @@ vim examples/config.json
 python examples/basic_order.py
 ```
 
+### Trading Hyperps
+
+Hyperps are submitted through the standard perp order API. `Exchange.hyperp_order()` is a convenience alias for `Exchange.order()`; it does not identify or validate Hyperp markets and does not calculate Hyperp-specific prices or funding. Use the current market metadata and verify a contract's terms before placing an order.
+
+```python
+# After setting up Exchange as in examples/basic_order.py, use the exact
+# market name returned by perp metadata in place of "ABC-USD".
+result = exchange.hyperp_order(
+    name="ABC-USD",
+    is_buy=True,
+    sz=1.0,
+    limit_px=10.0,
+    order_type={"limit": {"tif": "Gtc"}},
+)
+```
+
 ## Getting started with contributing to this repo
 
 1. Download `Poetry`: https://python-poetry.org/. 
